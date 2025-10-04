@@ -1,0 +1,33 @@
+package C_S;
+
+import java.io.*;
+import java.net.*;
+
+public class Servidor {
+    public static void main(String[] args) {
+        try {
+            ServerSocket servidor = new ServerSocket(6000); 
+            System.out.println("Servidor esperando conexión...");
+
+            Socket socket = servidor.accept(); 
+            System.out.println("Cliente conectado");
+
+
+            BufferedReader entrada = new BufferedReader(
+                new InputStreamReader(socket.getInputStream())
+            );
+            String mensaje = entrada.readLine();
+            System.out.println("El cliente dijo: " + mensaje);
+
+            PrintWriter salida = new PrintWriter(socket.getOutputStream(), true);
+            salida.println("Hola cliente, recibí tu mensaje");
+
+            entrada.close();
+            salida.close();
+            socket.close();
+            servidor.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
